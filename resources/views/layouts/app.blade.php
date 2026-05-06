@@ -480,13 +480,16 @@
       padding: 1.1rem;
       margin-bottom: 1rem;
       box-shadow: var(--sh);
-      border: 1.5px solid rgba(45, 125, 79, 0.25);
+      border: 2px solid transparent;
+      background-image: linear-gradient(to bottom, #e8f7ee 0%, #f0f9e8 30%, #fff9e6 70%, #fef3d2 100%), 
+                        linear-gradient(to bottom, #2D7D4F 0%, #4a9d6a 20%, #8bc34a 40%, #cddc39 60%, #f2b705 80%, #fef3d2 100%);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
       transition: transform var(--transition), box-shadow var(--transition);
     }
     .dorm-card:hover { 
       transform: translateY(-3px); 
       box-shadow: 0 8px 32px rgba(45, 125, 79, 0.2); 
-      border-color: rgba(45, 125, 79, 0.35);
     }
 
     /* ── TYPE BADGES ── */

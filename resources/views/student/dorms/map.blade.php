@@ -138,9 +138,10 @@
 
 /* ZOOM CONTROL MOVE */
 .leaflet-control-zoom{
-    position: fixed !important;
-    bottom: 120px;
-    right: 10px;
+    position: absolute !important;
+    bottom: 180px;
+    right: 15px;
+    z-index: 1000;
 }
 
 </style>

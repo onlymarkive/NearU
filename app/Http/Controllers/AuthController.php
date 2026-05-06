@@ -44,7 +44,7 @@ class AuthController extends Controller
             'name'      => 'required|string|max:255',
             'email'     => 'required|email|unique:users',
             'phone'     => 'nullable|string|max:20',
-            'user_type' => 'required|in:student,owner',
+            'user_type' => 'required|in:student,owner,admin',
             'password'  => 'required|min:8|confirmed',
         ]);
 

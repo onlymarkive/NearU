@@ -72,6 +72,40 @@ class VerificationController extends Controller
         ]);
     }
 
+    public function existing()
+    {
+        $user = Auth::user();
+        
+        $documents = VerificationDocument::where('user_id', $user->id)
+            ->get(['type', 'file_path']);
+            
+        return response()->json([
+            'success' => true,
+            'documents' => $documents
+        ]);
+    }
+
+    public function view($type)
+    {
+        $user = Auth::user();
+        
+        $document = VerificationDocument::where('user_id', $user->id)
+            ->where('type', $type)
+            ->first();
+            
+        if (!$document) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Document not found'
+            ], 404);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'url' => asset('storage/' . $document->file_path)
+        ]);
+    }
+
     /**
      * OPTIONAL (no longer required but kept for safety)
      */

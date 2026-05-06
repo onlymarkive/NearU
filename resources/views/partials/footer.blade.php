@@ -3,7 +3,7 @@
 
   <!-- HOME -->
   <div class="nav-i" id="nav-home"
-       onclick="window.location.href='{{ route('student.home') }}'">
+       onclick="window.location.href='{{ auth()->user()->user_type === 'admin' ? route('admin.dashboard') : route('student.home') }}'">
     <span>🏠</span>
     <div>Home</div>
   </div>
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // HOME
-    if (path === "/student/home" || path === "/") {
+    if (path === "/student/home" || path === "/" || path.startsWith("/admin/dashboard")) {
         document.getElementById('nav-home')?.classList.add('on');
     }
 

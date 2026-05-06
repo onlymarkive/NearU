@@ -68,7 +68,7 @@ body{
 
 /* TOP BAR */
 .top{
-  background:linear-gradient(135deg,#0f2d0f,#2D7D4F);
+  background:linear-gradient(135deg,#0a1f0e,#1a4d2e,#2D7D4F) !important;
   padding:1rem;
   display:flex;
   justify-content:space-between;

@@ -23,11 +23,25 @@
 .back{
   background:rgba(255,255,255,.2);
   border:none;
-  padding:.4rem .7rem;
-  border-radius:10px;
+  padding:.5rem .9rem;
+  border-radius:12px;
   color:#fff;
   font-weight:700;
   cursor:pointer;
+  transition:all 0.3s ease;
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:.9rem;
+}
+
+.back:hover{
+  background:rgba(255,255,255,.3);
+  transform:translateX(-3px);
+}
+
+.back:active{
+  transform:translateX(-1px);
 }
 
 .title{font-weight:800;}
@@ -211,6 +225,34 @@
 let current = null;
 let uploaded = {};
 
+// Load existing documents on page load
+document.addEventListener('DOMContentLoaded', function() {
+  loadExistingDocuments();
+});
+
+function loadExistingDocuments() {
+  fetch('{{ route("owner.verification.existing") }}', {
+    headers: {
+      'Accept': 'application/json',
+      'X-CSRF-TOKEN': csrfToken
+    }
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success && data.documents) {
+      data.documents.forEach(doc => {
+        uploaded[doc.type] = true;
+        document.getElementById(doc.type).innerText = 'Uploaded ✓';
+        document.getElementById(doc.type).style.color = '#2D7D4F';
+      });
+      update();
+    }
+  })
+  .catch(error => {
+    console.log('Error loading existing documents:', error);
+  });
+}
+
 // CSRF
 const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
@@ -283,7 +325,7 @@ function submitDocs(){
   })
   .then(() => {
     toast("Submitted!");
-    setTimeout(()=>window.location="/owner/dashboard",1200);
+    setTimeout(()=>window.location="/owner/dashboard",2000);
   });
 }
 
